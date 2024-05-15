@@ -157,6 +157,7 @@ class CalendarInitialStateService {
 			'resource_booking_enabled',
 			$enableResourceBooking,
 		);
+		$this->initialStateService->provideInitialState('has_notify_push', $this->queue !== null);
 	}
 
 	/**
