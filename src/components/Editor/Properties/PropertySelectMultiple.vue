@@ -173,6 +173,11 @@ export default {
 	},
 
 	watch: {
+		value() {
+			this.updateSelectionData()
+			this.classifySelectedCategories()
+		},
+
 		isReadOnly(value) {
 			if (!value) {
 				this.classifySelectedCategories()
@@ -181,12 +186,7 @@ export default {
 	},
 
 	created() {
-		for (const category of this.value) {
-			// Create and select pseudo option if is not yet known
-			const option = this.options.find((option) => option.value === category)
-				?? { label: category, value: category }
-			this.selectionData.push(option)
-		}
+		this.updateSelectionData()
 		this.debouncedSearch = debounce(this.loadCategorySuggestions, 300)
 		this.classifySelectedCategories()
 	},
@@ -289,6 +289,17 @@ export default {
 
 		isSelectable(option) {
 			return !option.isGroupHeading
+		},
+
+		updateSelectionData() {
+			for (const category of this.value) {
+				// Create and select pseudo option if is not yet known
+				const option = this.options.find((option) => option.value === category)
+					?? { label: category, value: category }
+				if (this.selectionData.findIndex((option) => option.value === category) === -1) {
+					this.selectionData.push(option)
+				}
+			}
 		},
 
 		unselectValue(value) {
