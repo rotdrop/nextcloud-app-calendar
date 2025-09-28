@@ -1080,6 +1080,7 @@ export default {
 :deep(.checkbox-content__icon) {
 	margin-block: 0 !important;
 }
+
 :deep(.property-select-multiple) {
     .property-select-multiple__input.property-select-multiple__input--readonly {
         width: 100%;
@@ -1126,5 +1127,4 @@ export default {
        visibility: hidden;
     }
 }
-
 </style>
