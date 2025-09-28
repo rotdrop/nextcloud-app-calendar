@@ -39,7 +39,7 @@
 					<PropertySelectMultipleColoredOption :option="scope" />
 				</template>
 				<template v-if="coloredOptions" #selected-option-container="scope">
-					<PropertySelectMultipleColoredOption :option="scope.option" :closeable="true" @deselect="unselectValue" />
+					<PropertySelectMultipleColoredOption :option="scope.option" :closeable="true" :selected="true" @deselect="unselectValue" />
 				</template>
 			</NcSelect>
 			<!-- eslint-disable-next-line vue/singleline-html-element-content-newline -->
