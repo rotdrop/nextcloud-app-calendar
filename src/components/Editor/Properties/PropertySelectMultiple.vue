@@ -46,6 +46,7 @@
 					<PropertySelectMultipleColoredOption
 						:option="scope.option"
 						:closeable="true"
+						:selected="true"
 						@deselect="unselectValue" />
 				</template>
 			</NcSelect>
