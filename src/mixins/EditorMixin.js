@@ -774,7 +774,7 @@ const mixin = {
 			if ((scope === 'series' || scope === 'future') && this.isEditingExceptionInstance) {
 				return false
 			}
-			if (this.isViewedByAttendee) {
+			if (this.isViewedByAttendee && !this.isViewedByOrganizer) {
 				return scope === 'series' || (this.isEditingExceptionInstance && scope === 'occurrence')
 			}
 			if (!this.isEditingExceptionInstance && this.isEditingBaseInstance && scope !== 'series') {
