@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   block-merges-eol:
+    if: github.repository == 'nextcloud/calendar'
     name: Block merges for EOL branches
     runs-on: ubuntu-latest
 
