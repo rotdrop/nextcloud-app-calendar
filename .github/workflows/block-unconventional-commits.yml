@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   block-unconventional-commits:
+    if: github.repository == 'nextcloud/calendar'
     name: Block unconventional commits
 
     runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-latest-low"') }}
