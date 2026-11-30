@@ -205,7 +205,7 @@
 						<PropertySelectMultiple
 							class="property-categories"
 							:colored-options="true"
-							:is-read-only="isReadOnly"
+							:is-read-only="isReadOnlyOrViewing"
 							:prop-model="rfcProps.categories"
 							:value="categories"
 							@add-single-value="addCategory"
