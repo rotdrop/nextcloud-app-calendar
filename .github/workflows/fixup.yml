@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   commit-message-check:
-    if: github.event.pull_request.draft == false
+    if: github.repository == 'nextcloud/calendar' && github.event.pull_request.draft == false
 
     permissions:
       pull-requests: write
