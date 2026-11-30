@@ -240,6 +240,8 @@
 							:coloredOptions="true"
 							:isReadOnly="isReadOnly"
 							:propModel="rfcProps.categories"
+							:customLabelHeading="t('calendar', 'Custom Categories')"
+							:collaborativeLabelHeading="t('calendar', 'Collaborative Tags')"
 							:value="categories"
 							@addSingleValue="addCategory"
 							@removeSingleValue="removeCategory" />
@@ -1009,11 +1011,6 @@ export default {
 	.app-full-footer__right {
 		width: calc(var(--total-width) * 2 / 3 - var(--column-gap) / 2) !important;
 	}
-}
-
-.modal-mask {
-	height: calc(100vh - var(--header-height));
-	top: var(--header-height);
 }
 
 .modal-content {

@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        branch: ['main', 'stable6.6']
+        branch: ['main', "stable6.7", "stable6.6"]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -67,14 +67,17 @@ jobs:
 
       - name: Create Pull Request
         if: steps.assets.outputs.exists == 'true'
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ secrets.COMMAND_BOT_PAT }}
           author: nextcloud-command <nextcloud-command@users.noreply.github.com>
           committer: nextcloud-command <nextcloud-command@users.noreply.github.com>
           commit-message: "test(component): update styling from server"
           signoff: true
-          branch: 'automated/${{ github.run_id }}/server-styling-update-${{ matrix.branch }}'
+          branch: 'automated/noid/server-styling-update-${{ matrix.branch }}'
+          # If a PR was merged and the bot branch wasn't deleted. The next run with no new diff deletes the stale branch.
+          # If a PR is open but no longer has a diff, for example because server reverted a change. The action deletes the branch, which closes the PR.
+          delete-branch: true
           title: '[${{ matrix.branch }}] test(component): update styling from server'
           add-paths: ${{ env.ASSETS_DIR }}
           body: |
